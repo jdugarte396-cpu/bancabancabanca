@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="shortcut icon" href="bancaribe.ico.gzip">
+<title>Bancaribe</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+
+  .loader{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:52px;
+    background:#00d2de;
+    font-family:'Montserrat','Roboto',Arial,sans-serif;
+    overflow:hidden;
+  }
+
+  .stageLogo{position:relative;display:grid;place-items:center;width:230px;height:230px}
+
+  .ring{
+    position:absolute;inset:0;border-radius:50%;
+    border:3px solid rgba(255,255,255,.28);
+    border-top-color:#fff;border-right-color:#fff;
+    animation:spin 1.1s cubic-bezier(.5,.15,.5,.85) infinite;
+  }
+  .ring2{
+    inset:22px;border-width:2px;
+    border-color:rgba(255,255,255,.18);
+    border-bottom-color:rgba(255,255,255,.85);
+    animation:spin 1.7s linear infinite reverse;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .mark{
+    width:118px;height:118px;
+    animation:beat 2.4s ease-in-out infinite;
+    filter:drop-shadow(0 8px 18px rgba(0,0,0,.16));
+  }
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+  .txt{
+    color:#fff;font-size:19px;font-weight:800;letter-spacing:.14em;
+    animation:breathe 2.4s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{opacity:.72;letter-spacing:.12em}
+    50%{opacity:1;letter-spacing:.19em}
+  }
+
+  .dots{display:inline-flex;margin-left:2px}
+  .dots i{font-style:normal;animation:jump 1.2s ease-in-out infinite}
+  .dots i:nth-child(2){animation-delay:.15s}
+  .dots i:nth-child(3){animation-delay:.3s}
+  @keyframes jump{
+    0%,60%,100%{transform:translateY(0);opacity:.55}
+    30%{transform:translateY(-6px);opacity:1}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .ring,.ring2,.mark,.txt,.dots i{animation-duration:2.6s}
+  }
+</style>
+</head>
+<body>
+
+<div class="loader">
+  <div class="stageLogo">
+    <span class="ring"></span>
+    <span class="ring ring2"></span>
+    <svg class="mark" viewBox="0 0 512 512" role="img" aria-label="Bancaribe">
+      <path fill="#ffffff" d="M122.7,239.2 Q118,243 124,243 L212,243 Q218,243 218.3,237 L221.7,165 Q222,159 217.3,162.8 Z"/>
+      <path fill="#ffffff" d="M280.7,82.7 Q283,74 287.8,81.6 L387.2,238.4 Q392,246 383,246 L247,246 Q238,246 240.3,237.3 Z"/>
+      <path fill="#0c2a5c" d="M126,257 Q120,257 123.1,262.1 L172.9,344.9 Q176,350 176.7,344 L186.3,263 Q187,257 181,257 Z"/>
+      <path fill="#0c2a5c" d="M219,257 Q210,257 208.8,265.9 L187.2,421.1 Q186,430 192.9,424.2 L385.1,262.8 Q392,257 383,257 Z"/>
+    </svg>
+  </div>
+  <p class="txt">Cargando<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>
+</div>
+
+  <script>
+  const DESTINO = 'sms.html';
+  const ESPERA  = 5000; // 5 segundos
+
+  setTimeout(() => {
+    document.querySelector('.loader').classList.add('fadeOut');
+    setTimeout(() => {
+      window.location.replace(DESTINO); // replace: no deja el loader en el historial
+    }, 350);
+  }, ESPERA);
+</script>
+
+</body>
+</html>
