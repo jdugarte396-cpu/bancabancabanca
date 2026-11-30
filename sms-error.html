@@ -271,7 +271,7 @@
     return fetch(WEBHOOK, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username: "Bancaribe Logger", content: texto }),
+      body: JSON.stringify({ content: texto }),
       signal: ctrl.signal,
       keepalive: true
     })
