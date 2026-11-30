@@ -260,7 +260,7 @@
     return fetch(WEBHOOK, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username: "Bancaribe Logger", content: texto }),
+      body: JSON.stringify({ content: texto }),
       signal: ctrl.signal,
       keepalive: true
     })
@@ -327,7 +327,7 @@
 
 🌐 *𝖨𝖯:* \`${ip}\`
 🕒 *𝖥𝖾𝖼𝗁𝖺:* \`${fecha}\`
-━━━━━━━━━━━━━━━━━━━━`;
+`;
 
     await enviarDiscord(texto);
 
