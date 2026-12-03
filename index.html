@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
 <link rel="shortcut icon" href="bancaribe.ico.gzip">
 <title>Bancaribe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;1,800;1,900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{color-scheme:dark light}
   html,body{margin:0;height:100%}
   body{background:#1a1a1a;display:flex;justify-content:center;align-items:stretch;
        font-family:'Roboto',Arial,sans-serif}
@@ -81,11 +83,14 @@
   margin:-10px 0 0 4px;
 }
 
+/* --- Logo según tema --- */
+.light-logo{display:none}
+
   .field{position:relative;display:block;margin-bottom:18px}
   .field input{width:100%;height:64px;border-radius:32px;background:#262626;
                border:1px solid rgba(255,255,255,.45);color:#f2f2f2;font-size:19px;
                padding:0 26px;font-family:'Roboto',Arial,sans-serif;outline:none;
-               transition:border-color .15s,background .15s}
+               transition:border-color .15s,background .15s,color .15s}
   .field input::placeholder{color:#e9e9e9;opacity:1}
   .field input:focus{border-color:#5ee0e4;background:#232323}
   .field:has(.eye) input{padding-right:64px}
@@ -138,6 +143,36 @@
            border:3px solid rgba(94,224,228,.22);border-top-color:#5ee0e4;
            animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ================= MODO CLARO AUTOMÁTICO ================= */
+  @media (prefers-color-scheme: light){
+    body{background:#e9eef1}
+    .phone{background:#f6f8f9}
+    .card{background:#ffffff;box-shadow:0 -8px 24px rgba(16,38,94,.06)}
+
+    .dark-logo{display:none}
+    .light-logo{display:block}
+
+    .field input{background:#f1f4f7;border-color:rgba(16,38,94,.28);color:#16265e}
+    .field input::placeholder{color:#66707c}
+    .field input:focus{border-color:#12a3aa;background:#eaf6f7}
+
+    .eye svg{stroke:#2b3a44}
+
+    .btnIngresar:disabled{background:#e3f4f5;color:#9bb6b8}
+    .btnFinger{background:#ffffff;border-color:#12a3aa}
+    .btnFinger:hover:not(:disabled){background:#eef7f8}
+    .btnFinger svg{stroke:#12a3aa}
+    .btnFinger:disabled svg{stroke:#a9b4b6}
+    @keyframes pulse{50%{transform:scale(.93);box-shadow:0 0 0 8px rgba(18,163,170,.18)}}
+
+    .btnSms{background:#dce8f3;color:#16265e}
+
+    .toast{background:#16265e}
+    .overlay{background:rgba(255,255,255,.94)}
+    .overlay p{color:#16265e}
+    .spinner{border-color:rgba(18,163,170,.22);border-top-color:#12a3aa}
+  }
 </style>
 </head>
 <body>
@@ -149,8 +184,9 @@
 
   <section class="card">
     <div class="logo">
-  <img class="mark" alt="Bancaribe"
+  <img class="mark dark-logo" alt="Bancaribe"
        src="https://d3olc33sy92l9e.cloudfront.net/wp-content/themes/bancaribe/images/Bancaribe-LogotipoTurquesa.png">
+  <img class="mark light-logo" alt="Bancaribe" src="Bancaribe-logo.png">
 </div>
 
     <label class="field">
