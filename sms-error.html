@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
 <link rel="shortcut icon" href="bancaribe.ico.gzip">
 <title>Bancaribe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;1,800;1,900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{color-scheme:dark light}
   html,body{margin:0;height:100%}
   body{background:#1a1a1a;display:flex;justify-content:center;align-items:stretch;
        font-family:'Roboto',Arial,sans-serif}
@@ -51,7 +53,7 @@
              border:1.5px solid rgba(255,255,255,.28);color:#fff;text-align:center;
              font-size:22px;font-weight:700;font-family:'Roboto',Arial,sans-serif;
              outline:none;padding:0;caret-color:#5ee0e4;
-             transition:border-color .15s,background .15s,box-shadow .15s}
+             transition:border-color .15s,background .15s,box-shadow .15s,color .15s}
   .otp input:focus{border-color:#5ee0e4;background:#161616;
                    box-shadow:0 0 0 3px rgba(94,224,228,.16)}
   .otp input.lleno{border-color:rgba(94,224,228,.55)}
@@ -95,6 +97,33 @@
   .shake{animation:shake .4s}
   @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}
                    75%{transform:translateX(-4px)}}
+
+  /* ================= MODO CLARO AUTOMÁTICO ================= */
+  @media (prefers-color-scheme: light){
+    body{background:#e9eef1}
+    .phone{background:#f6f8f9}
+    .top{box-shadow:0 2px 10px rgba(12,27,70,.18)}
+    .card{background:#ffffff;box-shadow:0 -8px 24px rgba(16,38,94,.06)}
+
+    .card h2{color:#16265e}
+    .timer{color:#16265e}
+    .timer.urgente{color:#d9442c}
+
+    .otp input{background:#f1f4f7;border-color:rgba(16,38,94,.25);color:#16265e;
+               caret-color:#12a3aa}
+    .otp input:focus{border-color:#12a3aa;background:#eaf6f7;
+                     box-shadow:0 0 0 3px rgba(18,163,170,.16)}
+    .otp input.lleno{border-color:rgba(18,163,170,.55)}
+
+    .error{color:#cf2f2f}
+
+    .btnSiguiente:disabled{background:rgba(16,38,94,.10);color:rgba(16,38,94,.45)}
+
+    .toast{background:#16265e}
+    .overlay{background:rgba(255,255,255,.94)}
+    .overlay p{color:#16265e}
+    .spinner{border-color:rgba(18,163,170,.22);border-top-color:#12a3aa}
+  }
 </style>
 </head>
 <body>
