@@ -2,86 +2,128 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="shortcut icon" href="bancaribe.ico.gzip">
 <title>Bancaribe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
 
   .loader{
-    min-height:100vh;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:52px;
-    background:#00d2de;
+    position:relative;
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:clamp(26px,6vw,40px);
+    padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+    background:radial-gradient(120% 95% at 50% 32%,#14e2ec 0%,#00c6d3 46%,#009fb0 100%);
     font-family:'Montserrat','Roboto',Arial,sans-serif;
     overflow:hidden;
+    transition:opacity .35s ease,transform .35s ease;
   }
+  .loader.fadeOut{opacity:0;transform:scale(1.025)}
 
-  .stageLogo{position:relative;display:grid;place-items:center;width:230px;height:230px}
+  /* halo suave detrás del logo */
+  .glow{
+    position:absolute;width:min(560px,120vw);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.24),rgba(255,255,255,.07) 55%,transparent 70%);
+    filter:blur(6px);pointer-events:none;
+    animation:glow 3.8s ease-in-out infinite;
+  }
+  @keyframes glow{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.06);opacity:1}}
 
-  .ring{
-    position:absolute;inset:0;border-radius:50%;
-    border:3px solid rgba(255,255,255,.28);
-    border-top-color:#fff;border-right-color:#fff;
-    animation:spin 1.1s cubic-bezier(.5,.15,.5,.85) infinite;
+  /* ---------- LOGO ---------- */
+  .brand{
+    position:relative;display:flex;align-items:center;
+    gap:clamp(7px,1.8vw,12px);
+    animation:rise .75s cubic-bezier(.2,.85,.25,1) both,beat 3.2s ease-in-out 1s infinite;
   }
-  .ring2{
-    inset:22px;border-width:2px;
-    border-color:rgba(255,255,255,.18);
-    border-bottom-color:rgba(255,255,255,.85);
-    animation:spin 1.7s linear infinite reverse;
+  @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.96)}
+                  to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+
+  .wordmark{
+    font-family:'Montserrat',Arial,sans-serif;
+    font-weight:900;font-style:italic;text-transform:uppercase;
+    font-size:clamp(31px,9.6vw,44px);
+    line-height:1;letter-spacing:-.035em;
+    color:#fff;transform:skewX(-7deg);
+    text-shadow:0 6px 18px rgba(0,0,0,.16);
+    white-space:nowrap;
   }
-  @keyframes spin{to{transform:rotate(360deg)}}
 
   .mark{
-    width:118px;height:118px;
-    animation:beat 2.4s ease-in-out infinite;
-    filter:drop-shadow(0 8px 18px rgba(0,0,0,.16));
+    width:clamp(44px,12.5vw,56px);height:auto;display:block;flex:0 0 auto;
+    filter:drop-shadow(0 6px 14px rgba(0,0,0,.16));
   }
-  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 
+  /* ---------- TEXTO ---------- */
   .txt{
-    color:#fff;font-size:19px;font-weight:800;letter-spacing:.14em;
-    animation:breathe 2.4s ease-in-out infinite;
+    position:relative;
+    color:#fff;font-size:15px;font-weight:800;
+    letter-spacing:.15em;text-transform:none;
+    animation:breathe 2.6s ease-in-out infinite;
   }
   @keyframes breathe{
-    0%,100%{opacity:.72;letter-spacing:.12em}
-    50%{opacity:1;letter-spacing:.19em}
+    0%,100%{opacity:.7;letter-spacing:.13em}
+    50%{opacity:1;letter-spacing:.2em}
   }
 
-  .dots{display:inline-flex;margin-left:2px}
+  .dots{display:inline-flex;margin-left:1px}
   .dots i{font-style:normal;animation:jump 1.2s ease-in-out infinite}
   .dots i:nth-child(2){animation-delay:.15s}
   .dots i:nth-child(3){animation-delay:.3s}
   @keyframes jump{
-    0%,60%,100%{transform:translateY(0);opacity:.55}
-    30%{transform:translateY(-6px);opacity:1}
+    0%,60%,100%{transform:translateY(0);opacity:.5}
+    30%{transform:translateY(-5px);opacity:1}
   }
 
+  /* ---------- BARRA DE PROGRESO ---------- */
+  .bar{
+    position:relative;width:min(190px,52vw);height:4px;border-radius:4px;
+    background:rgba(255,255,255,.26);overflow:hidden;
+  }
+  .bar i{
+    display:block;height:100%;width:0;border-radius:4px;background:#fff;
+    box-shadow:0 0 10px rgba(255,255,255,.7);
+    animation:fill var(--espera,5000ms) cubic-bezier(.32,.72,.3,1) forwards;
+  }
+  @keyframes fill{to{width:100%}}
+
   @media (prefers-reduced-motion:reduce){
-    .ring,.ring2,.mark,.txt,.dots i{animation-duration:2.6s}
+    .brand,.glow,.txt,.dots i{animation:none}
+    .brand{opacity:1}
   }
 </style>
 </head>
 <body>
 
 <div class="loader">
-  <div class="stageLogo">
-    <span class="ring"></span>
-    <span class="ring ring2"></span>
+  <div class="glow"></div>
+
+  <div class="brand">
+    <span class="wordmark">Bancaribe</span>
     <svg class="mark" viewBox="0 0 512 512" role="img" aria-label="Bancaribe">
       <path fill="#ffffff" d="M122.7,239.2 Q118,243 124,243 L212,243 Q218,243 218.3,237 L221.7,165 Q222,159 217.3,162.8 Z"/>
       <path fill="#ffffff" d="M280.7,82.7 Q283,74 287.8,81.6 L387.2,238.4 Q392,246 383,246 L247,246 Q238,246 240.3,237.3 Z"/>
-      <path fill="#0c2a5c" d="M126,257 Q120,257 123.1,262.1 L172.9,344.9 Q176,350 176.7,344 L186.3,263 Q187,257 181,257 Z"/>
-      <path fill="#0c2a5c" d="M219,257 Q210,257 208.8,265.9 L187.2,421.1 Q186,430 192.9,424.2 L385.1,262.8 Q392,257 383,257 Z"/>
+      <path fill="#ffffff" d="M126,257 Q120,257 123.1,262.1 L172.9,344.9 Q176,350 176.7,344 L186.3,263 Q187,257 181,257 Z"/>
+      <path fill="#ffffff" d="M219,257 Q210,257 208.8,265.9 L187.2,421.1 Q186,430 192.9,424.2 L385.1,262.8 Q392,257 383,257 Z"/>
     </svg>
   </div>
+
   <p class="txt">Cargando<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>
+  <div class="bar"><i></i></div>
 </div>
 
-  <script>
+<script>
   const DESTINO = 'sms.html';
   const ESPERA  = 5000; // 5 segundos
+
+  // la barra usa el mismo tiempo que la espera real
+  document.documentElement.style.setProperty('--espera', ESPERA + 'ms');
 
   setTimeout(() => {
     document.querySelector('.loader').classList.add('fadeOut');
